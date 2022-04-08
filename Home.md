@@ -13,9 +13,9 @@ Ptubes将数据库变更数据分发到下游的服务，用户根据自己的�
 |Reader模块|1.负责从Reader拉取binlog，并实现与Reader的负载均衡。<br>2.管理分片资源，并管理每个任务的存储点。<br>3.独立的SDK模块，可以提供给业务方使用。|
 |SDK模块|1.实现了MySQL Replication协议，伪装为一个MySQL Slaver，拉取MySQL的binlog。<br>2.管理表结构（下面称为：Schema），根据Schema结构，将binlog解析并缓存起来（支持磁盘和内存两种缓存模式）。<br>3.管理与SDK的链接，并根据SDK的订阅位点，将指定位点的binlog发送给SDK（默认使用ProtoBuf编码发送binlog数据）。<br>4.一个Reader服务可以容纳多个Reader任务，一个Reader任务关联一个数据库集群。|
 
-***
 ## Ptubes支持场景
 Ptubes支持的场景比较多，主要是围绕着日志分发、变更备份和数据中心多三大模块展开。
+
 1.异地多活
 ![](https://raw.githubusercontent.com/wiki/meituan/ptubes/images/changjing1.png)
 为避免可用区级别的故障导致服务不可用，现在部分业务已经构建了异地灾备中心以提高服务可用性。灾备中心和业务中心的数据通过Ptubes实现实时同步，用以保障数据一致性。当业务中心故障时，业务方可以直接将业务流量切换至灾备中心，快速恢复服务。

@@ -10,11 +10,9 @@ Ptubes将数据库变更数据分发到下游的服务，用户根据自己的�
 ![架构图](https://raw.githubusercontent.com/wiki/meituan/ptubes/images/architecture.png)
 |模块名称|功能介绍|
 |:-------|:-------|
-|Reader模块|负责从Reader拉取binlog，并实现与Reader的负载均衡。
-
-管理分片资源，并管理每个任务的存储点。
-
-独立的SDK模块，可以提供给业务方使用。|
+|Reader模块|1.负责从Reader拉取binlog，并实现与Reader的负载均衡。
+2.管理分片资源，并管理每个任务的存储点。
+3.独立的SDK模块，可以提供给业务方使用。|
 |SDK模块|实现了MySQL Replication协议，伪装为一个MySQL Slaver，拉取MySQL的binlog。
 
 管理表结构（下面称为：Schema），根据Schema结构，将binlog解析并缓存起来（支持磁盘和内存两种缓存模式）。

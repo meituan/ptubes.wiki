@@ -7,3 +7,4 @@ Ptubes支持MySQL到MySQL之间的数据实时备份，适用于SET化、数据�
 2. 日志分发
 
 Ptubes将数据库变更数据分发到下游的服务，用户根据自己的需求定制消费逻辑，适用于缓存更新策略、业务异步解耦、异构数据源的数据实时同步和复杂ETL的数据实时同步等多种业务场景。
+![架构图](https://raw.githubusercontent.com/wiki/meituan/ptubes/images/architecture.png)

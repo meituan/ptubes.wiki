@@ -18,17 +18,22 @@ Ptubes将数据库变更数据分发到下游的服务，用户根据自己的�
 Ptubes支持的场景比较多，主要是围绕着日志分发、变更备份和数据中心多三大模块展开。
 1. 异地多活
 ![](https://raw.githubusercontent.com/wiki/meituan/ptubes/images/changjing1.png)
+
 为避免可用区级别的故障导致服务不可用，现在部分业务已经构建了异地灾备中心以提高服务可用性。灾备中心和业务中心的数据通过Ptubes实现实时同步，用以保障数据一致性。当业务中心故障时，业务方可以直接将业务流量切换至灾备中心，快速恢复服务。
 这种模式在外卖、配送和金融等系统中均已大规模使用，其中Ptubes是实现异地多活的基础。
 2. 日志分发到缓存
 ![](https://raw.githubusercontent.com/wiki/meituan/ptubes/images/changjing2.png)
+
 大部分业务为提高访问速度，提升业务读并发，都会在业务架构中引入缓存层，让业务所有读请求全部路由到缓存层，通过缓存的内存读取机制来提升业务读取性能。这时候就会涉及更新数据库数据，然后在更新缓存数据，这两步，而使用Ptubes后，业务可以就关注写操作，缓存的同步就直接交给Ptubes来完成。Ptubes可以实现轻量级的缓存更新策略。
 3. 变更实时备份到归档服务
 ![](https://raw.githubusercontent.com/wiki/meituan/ptubes/images/changjing3.png)
+
 为了避免MySQL集群容量不足的问题，有些业务会将一些不经常访问的数据归档到一些适合归档的存储介质上，MySQL集群只保留部分数据。借助Ptubes的实时同步功能，业务方可以很轻松的将数据实时归档到归档数据库中，同时再配置合适的清理，整体上就满足了业务需求。
 4. 数据实时分析
 ![](https://raw.githubusercontent.com/wiki/meituan/ptubes/images/changjing4.png)
+
 Ptubes提供的数据订阅功能，可以在不影响线上业务的情况下，帮助下游使用方获取实时增量数据，帮助业务实时数据。
 5. 变更实时备份到异构数据源
 ![](https://raw.githubusercontent.com/wiki/meituan/ptubes/images/changjing5.png)
+
 Ptubes提供异构数据源的写入能力，可以将MySQL的变更实时同步到异构数据源中，帮忙产品/运营等同学实时查看数据。

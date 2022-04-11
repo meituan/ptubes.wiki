@@ -4,7 +4,7 @@
 
 * Maven 3.2.x
 
-##mysql准备
+## mysql准备
 Ptubes同步数据需要提前mysql支持Binlog ROW模式, 需要用户提前修改好binlog模式
 ```
 [mysqld] 
@@ -14,7 +14,7 @@ log-bin=mysql-bin # 打开 binlog
 binlog-format=ROW # 修改为 ROW 模式
 ```
 
-##启动Reader
+## 启动Reader
 1.下载压缩包 --- 后续要补充压缩包位置
 
 2.解压到任意目录

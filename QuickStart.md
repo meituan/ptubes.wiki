@@ -15,8 +15,8 @@ binlog-format=ROW # 修改为 ROW 模式
 ```
 
 ## 3.启动Reader
-1.下载压缩包
-[ptubes-reader-server.tar.gz](https://github.com/meituan/ptubes/releases/latest)
+1.下载压缩包<br>
+[ptubes-reader-server.tar.gz](https://github.com/meituan/ptubes/releases/latest)<br>
 
 2.解压到任意目录
 ```

@@ -4,15 +4,8 @@ Ptubes是一款基于PITR（Point In Time Recovery）方式实现的数据库灾
 ![架构图](https://raw.githubusercontent.com/wiki/meituan/ptubes/images/ptubes-ar.png)<br>
 |模块名称|功能介绍|
 |:-------|:-------|
-|SDK|
-1.负责从Reader拉取binlog，并实现与Reader的负载均衡。<br>
-2.管理分片资源，并管理每个任务的存储点。<br>
-3.独立的SDK模块，可以提供给业务方使用。|
-|Reader|
-1.订阅源数据库（Mysql、Postgresql等）产生的实时变更日志（下面成为：Binlog）。<br>
-2.管理表结构（下面称为：Schema），并根据Schema，解析并存储Binlog（支持磁盘、内存、S3等多种存储模式）。<br>
-3.接受来此SDK的网络连接，并将Binlog发送给SDK（默认使用ProtoBuf编码发送binlog数据）。<br>
-4.一个Reader集群可以容纳多个Reader任务，一个Reader任务关联一个数据库集群。|
+|SDK|1.负责从Reader拉取binlog，并实现与Reader的负载均衡。<br> 2.管理分片资源，并管理每个任务的存储点。<br> 3.独立的SDK模块，可以提供给业务方使用。|
+|Reader|1.订阅源数据库（Mysql、Postgresql等）产生的实时变更日志（下面成为：Binlog）。<br> 2.管理表结构（下面称为：Schema），并根据Schema，解析并存储Binlog（支持磁盘、内存、S3等多种存储模式）。<br> 3.接受来此SDK的网络连接，并将Binlog发送给SDK（默认使用ProtoBuf编码发送binlog数据）。<br> 4.一个Reader集群可以容纳多个Reader任务，一个Reader任务关联一个数据库集群。|
 
 ## Ptubes支持场景
 Ptubes提供了数据库变更事件安全备份、高效分发等功能，可广泛应用于数据备份、数据恢复、数据回放、事件驱动、数据库多活等场景。

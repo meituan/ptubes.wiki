@@ -1,6 +1,6 @@
 Ptubes是一款基于PITR（Point In Time Recovery）方式实现的数据库灾备产品，可用于将整个数据库还原到特定的时间点，帮助使用者提升数据库的可靠性和安全性。产品由Reader和SDK两个核心组件构成。
 
-![架构图](<img width="983" alt="image" src="https://user-images.githubusercontent.com/4645712/165041074-f09e5ccc-c201-4a86-aa75-03969ffd98a0.png">)
+![架构图](https://raw.githubusercontent.com/wiki/meituan/ptubes/images/ptubes-ar.png)<br>
 |模块名称|功能介绍|
 |:-------|:-------|
 |Reader模块|1.负责从Reader拉取binlog，并实现与Reader的负载均衡。<br>2.管理分片资源，并管理每个任务的存储点。<br>3.独立的SDK模块，可以提供给业务方使用。|

@@ -11,7 +11,7 @@ Ptubes是一款基于PITR（Point In Time Recovery）方式实现的数据库灾
 ## Ptubes支持场景
 Ptubes提供了数据库变更事件安全备份、高效分发等功能，可广泛应用于数据备份、数据回放、数据恢复、事件驱动、数据库多活等场景。
 
-1.数据备份<br>
+### 1.数据备份<br>
 ![1](https://raw.githubusercontent.com/wiki/meituan/ptubes/images/2.png)<br>
 
 Ptubes充当了异构数据库系统间的传输管道，把源数据库产生的Binlog近实时地备份到目标数据库系统。<br>
@@ -19,19 +19,19 @@ Ptubes充当了异构数据库系统间的传输管道，把源数据库产生�
 另一方面可以把缓解源数据库的查询压力，通过读取目标数据库获取用户期望的结果。<br>
 还可以拓展源数据库的计算能力，通过多种目标数据库引擎，提供更多样化的数据处理能力。<br>
 
-2.数据回放<br>
+### 2.数据回放<br>
 ![2](https://raw.githubusercontent.com/wiki/meituan/ptubes/images/3.png)<br>
 以Mysql为例，Ptubes可以定期产生一个完整的数据镜像（Snapshot），并使用临近的Snapshot叠加上增量Binlog，可以构建出任意时刻的完整数据。<br>
 
-3.数据恢复<br>
+### 3.数据恢复<br>
 ![3](https://raw.githubusercontent.com/wiki/meituan/ptubes/images/4.png)<br>
 Ptubes具有解析以及反转Binlog的能力，可以把Binlog转换成一条逆向操作的SQL，把数据库恢复到历史的任意时刻。<br>
 
-4.事件驱动<br>
+### 4.事件驱动<br>
 ![4](https://raw.githubusercontent.com/wiki/meituan/ptubes/images/5.png)<br>
 发现特定的数据发生变更的情况下，Ptubes充当了消息服务的角色，可以把该变更作为消息发出来并保证消息不丢失，并触发执行后续流程中的一个或多个服务。<br>
 可广泛的用于服务间最终一致、事件通知等场景。<br>
 
-5.变更实时备份到异构数据源<br>
+### 5.变更实时备份到异构数据源<br>
 ![5](https://raw.githubusercontent.com/wiki/meituan/ptubes/images/6.png)<br>
 通过Ptubes，可以把用户写入数据库中的数据，以近实时的同步到几千公里外的另一个数据库，使得数据库具备跨机房、甚至跨城市的容灾能力。<br>

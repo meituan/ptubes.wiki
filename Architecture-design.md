@@ -182,7 +182,7 @@ hint:
 6. "Storage points" are asynchronously refreshed to persistent storage media. For details, please refer to the introduction of storage points in "2. Ptubes-sdk and Helix".
 
 ### 2.2.2.Ptubes-sdk with Apache Helix
-Ptubes-sdk relies on Helix[Helix](https://helix.apache.org/) for shard scheduling, so it also strongly depends on zk. Each Ptubes-sdk task corresponds to a "cluster" of helix, and we will create a default "Helix resource" named "default-resource" for each task, and each Ptubes-sdk shard corresponds to Helix "default- resource" a partition of the resource. Helix indirectly completes the load balancing scheduling of the Ptubes-sdk task fragmentation through the load balancing scheduling of the "default-resource" resource.
+Ptubes-sdk relies on[Helix](https://helix.apache.org/) for shard scheduling, so it also strongly depends on zk. Each Ptubes-sdk task corresponds to a "cluster" of helix, and we will create a default "Helix resource" named "default-resource" for each task, and each Ptubes-sdk shard corresponds to Helix "default- resource" a partition of the resource. Helix indirectly completes the load balancing scheduling of the Ptubes-sdk task fragmentation through the load balancing scheduling of the "default-resource" resource.
 
 The specific concept of Helix can be introduced in [Helix](https://helix.apache.org/1.0.2-docs/Tutorial.html).
 ### 2.2.3. Storage point for Ptubes-sdk
@@ -235,9 +235,9 @@ Order-related nouns in Ptubes are as follows:
 * Fragmentation field: Each table can specify a field in the table as the fragmentation field. After the value of the fragmentation field is processed by the internal hash algorithm of Ptubes, the number of the fragmentation can be calculated to obtain the fragmentation number for processing this piece of data.
 Taking the MQ access method as an example, assuming that the shard field is id, the number of shards in Ptubes is 3, and the number of shards in Mafka is 5, the shard distribution of data with different ids in Ptubes and MQ is as follows:
 ![](https://raw.githubusercontent.com/wiki/meituan/ptubes/images/2-3-3-1.png)<br>
-The same row of data can be guaranteed to be hashed to the same shard for serial processing as long as the shard field value does not change, ensuring row-level order.
-1.Selection of sharding fields
-For the selection of sharding fields, there are the following suggestions:
+The same row of data can be guaranteed to be hashed to the same shard for serial processing as long as the shard field value does not change, ensuring row-level order.<br>
+1.Selection of sharding fields<br>
+For the selection of sharding fields, there are the following suggestions:<br>
 * It is recommended to select the primary key or the unique key as the sharding field, which can ensure that the data is scattered into each shard as evenly as possible, and avoid the delay caused by hot spots caused by too much data processed by a certain one.
 * It is recommended to select a field that will not change as the fragmentation field. The calculation of the fragmentation number is calculated based on the current value of this field. If the fragmentation field changes, it may lead to two changes of the same row of data. The slice numbers are not the same, which affects the order.
 2.Modification of the fragmentation field

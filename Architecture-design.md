@@ -127,7 +127,7 @@ The addressing mode is controlled by the switch, providing three modes: GTID_OFF
 2. BINLOG_OFFSET: Generate incremental binlogOffset for indexing based on binlogNumber and offset<br>
 3. GTID: When binlog_order_commit=OFF, the gtid in binlog is not strictly ordered<br>
 **Addressing basis in different scenarios**<br>
-When the addressing mode is BINLOG_OFFSET, Mysql has GTID enabled and GTID is not enabled, the index file retrieval basis for different scenarios is as follows
+When the addressing mode is BINLOG_OFFSET, Mysql has GTID enabled and GTID is not enabled, the index file retrieval basis for different scenarios is as follows<br>
 ||Addressing Judgment Basis|
 |:-----|:----|
 |SDK first request |timestamp|
@@ -186,7 +186,7 @@ Ptubes-sdk relies on Helix[Helix](https://helix.apache.org/) for shard schedulin
 
 The specific concept of Helix can be introduced in [Helix](https://helix.apache.org/1.0.2-docs/Tutorial.html).
 ### 2.2.3. Storage point for Ptubes-sdk
-Just as Helix relies on zookeeper for shard scheduling, Ptubes-sdk also saves storage point information on zookeeper and uses the function of saving user-defined data provided by Helix https://helix.apache.org/1.0.2-docs /tutorial_propstore.html<br>
+Just as Helix relies on zookeeper for shard scheduling, Ptubes-sdk also saves storage point information on zookeeper and uses the function of saving user-defined data provided by Helix https://helix.apache.org/1.0.2-docs/tutorial_propstore.html<br>
 For a Ptubes-sdk task taskA with 3 shards. The directory structure of its storage point on zookeeper is:
 |Znode Path|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;tips&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Znode Value Demo|
 |:-----|:-----|:-----|
@@ -236,9 +236,9 @@ Order-related nouns in Ptubes are as follows:
 Taking the MQ access method as an example, assuming that the shard field is id, the number of shards in Ptubes is 3, and the number of shards in Mafka is 5, the shard distribution of data with different ids in Ptubes and MQ is as follows:
 ![](https://raw.githubusercontent.com/wiki/meituan/ptubes/images/2-3-3-1.png)<br>
 The same row of data can be guaranteed to be hashed to the same shard for serial processing as long as the shard field value does not change, ensuring row-level order.
-1. Selection of sharding fields
+1.Selection of sharding fields
 For the selection of sharding fields, there are the following suggestions:
 * It is recommended to select the primary key or the unique key as the sharding field, which can ensure that the data is scattered into each shard as evenly as possible, and avoid the delay caused by hot spots caused by too much data processed by a certain one.
 * It is recommended to select a field that will not change as the fragmentation field. The calculation of the fragmentation number is calculated based on the current value of this field. If the fragmentation field changes, it may lead to two changes of the same row of data. The slice numbers are not the same, which affects the order.
-2. Modification of the fragmentation field
+2.Modification of the fragmentation field
 After the service is connected, in principle, it is not allowed to modify the fragmentation field, except that the downstream service processing data is affected by the sequence problem.

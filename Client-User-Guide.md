@@ -35,7 +35,7 @@ public <T> T getConfig(String confName, Class<T> confClass) {
     return null;
 }
 ````
-## 3. Startup mode 2
+## 3. Startup mode two
 Run the compiled client<br>
 1. Download the compiled SDK client [ptubes-sdk-client.tar.gz](https://github.com/meituan/ptubes/releases/latest)<br>
 2. Unzip the client archive<br>

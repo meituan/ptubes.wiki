@@ -14,9 +14,7 @@
     - 5.1.[Reader Configuration](https://github.com/meituan/ptubes/wiki/Configuration-usage-guide#1-reader-configuration)
     - 5.2.[SDK Configuration](https://github.com/meituan/ptubes/wiki/Configuration-usage-guide#2sdk-configuration)
 - 6.[Local Debugging Guide](https://github.com/meituan/ptubes/wiki/Local-debugging-guide)
-
 ***
-
 - 1.[首页](https://github.com/meituan/ptubes/wiki/%E9%A6%96%E9%A1%B5)
 - 2.[架构设计](https://github.com/meituan/ptubes/wiki/%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1)
     - 2.1.[整体架构与部署](https://github.com/meituan/ptubes/wiki/%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1#1%E6%95%B4%E4%BD%93%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%83%A8%E7%BD%B2)

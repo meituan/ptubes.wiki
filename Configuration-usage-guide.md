@@ -1,5 +1,6 @@
 ## 1. Reader configuration
-1. Reader Server configuration (reader.conf)
+1. Reader Server configuration (reader.conf)<br>
+
 |parameter name|parameter description|necessary|default value|format & example|
 |:------|:------|:------|:------|:------|
 |ptubes.server.tasks|List of tasks on the service|Yes|||
@@ -9,7 +10,8 @@
 |ptubes.server.dataport|Service data port (http1.1 protocol)|No|28332||
 |ptubes.server.monitorport|Service monitoring port (http1.1 protocol)|No|23333||
 
-2. Reader Task configuration (${readerTask}.properties)
+2. Reader Task configuration (${readerTask}.properties)<br>
+
 |parameter name|parameter description|necessary|default value|format & example|
 |:------|:------|:------|:------|:------|
 |ptubes.reader.mysql.host|The address of the mysql database instance where the service subscribes to binlog|Yes|||
@@ -19,7 +21,8 @@
 |ptubes.reader.mysql.subs|The service only gets the change binlog events of the specified table|No|Default subscribes to the binlog events of all tables of the database instance||
 |ptubes.reader.storage.mode|The cache mode of binlog data after service cache parsing, optional value: [MEM, MIX]|No |MEM||
 
-3. Reader Task MetaData ({ReaderTask}/metaFile/maxBinlogInfo)
+3. Reader Task MetaData ({ReaderTask}/metaFile/maxBinlogInfo)<br>
+
 |parameter name|parameter description|necessary|default value|
 |:------|:------|:------|:------|
 |binlogTime|Specifies the starting timestamp of the binlog obtained from the database|No|Current system time|
@@ -29,12 +32,14 @@
 Note: When ptubes.reader.storage.mode is MIX mode, after changing the above parameters, you need to delete the historical data in the {ReaderTask}/storage directory at the same time.
 ````
 ## 2.SDK configuration
-1. SDK configuration (sdk.conf)
+1. SDK configuration (sdk.conf)<br>
+
 |parameter name|parameter description|necessary|default value|example|
 |:------|:------|:------|:------|:------|
 |ptubes.sdk.task.set|List of tasks to be run by the client|is|||
 
-2. SDK Task configuration (${sdkTask}.properties)
+2. SDK Task configuration (${sdkTask}.properties)<br>
+
 |parameter name|parameter description|necessary|default value|example|
 |:------|:------|:------|:------|:------|
 |ptubes.sdk.reader.name|Name of the reader task to which this sdk task needs to be subscribed|Yes|||

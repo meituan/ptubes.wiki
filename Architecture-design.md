@@ -1,5 +1,5 @@
 # 1. Overall Architecture and Deployment
-![](https://raw.githubusercontent.com/wiki/meituan/ptubes/images/2-1-1.png)<br>
+![](https://raw.githubusercontent.com/wiki/meituan/ptubes/images/1.png)<br>
 The above figure is a simple deployment architecture diagram. The following is a brief explanation of the diagram:
 1. A Reader cluster consists of multiple Reader service instances, which are generally deployed across computer rooms. All Reader service instances in a Reader cluster are exactly the same. The purpose of multiple instances is mainly for disaster recovery and stress load balancing.
 2. A Reader task only pulls the binlog of one MySQL cluster instance, so the corresponding relationship between the Reader task and the MySQL cluster is one-to-one. The Reader task defaults to pulling the binlog from the library. Regarding whether the reading of binlog by the Reader service will affect the slave library or the main library, the official conclusion given by the DBA is that the impact is negligible.

@@ -126,8 +126,10 @@ The addressing mode is controlled by the switch, providing three modes: GTID_OFF
 1. GTID_OFFSET: Under the premise of binlog_order_commit=ON, the gtid in binlog is strictly increasing, and the incremental gitdOffset (long value) can be generated according to GTID_SET for indexing<br>
 2. BINLOG_OFFSET: Generate incremental binlogOffset for indexing based on binlogNumber and offset<br>
 3. GTID: When binlog_order_commit=OFF, the gtid in binlog is not strictly ordered<br>
+
 **Addressing basis in different scenarios**<br>
 When the addressing mode is BINLOG_OFFSET, Mysql has GTID enabled and GTID is not enabled, the index file retrieval basis for different scenarios is as follows<br>
+
 ||Addressing Judgment Basis|
 |:-----|:----|
 |SDK first request |timestamp|
@@ -182,7 +184,7 @@ hint:
 6. "Storage points" are asynchronously refreshed to persistent storage media. For details, please refer to the introduction of storage points in "2. Ptubes-sdk and Helix".
 
 ### 2.2.2.Ptubes-sdk with Apache Helix
-Ptubes-sdk relies on[Helix](https://helix.apache.org/) for shard scheduling, so it also strongly depends on zk. Each Ptubes-sdk task corresponds to a "cluster" of helix, and we will create a default "Helix resource" named "default-resource" for each task, and each Ptubes-sdk shard corresponds to Helix "default- resource" a partition of the resource. Helix indirectly completes the load balancing scheduling of the Ptubes-sdk task fragmentation through the load balancing scheduling of the "default-resource" resource.
+Ptubes-sdk relies on [Helix](https://helix.apache.org/) for shard scheduling, so it also strongly depends on zk. Each Ptubes-sdk task corresponds to a "cluster" of helix, and we will create a default "Helix resource" named "default-resource" for each task, and each Ptubes-sdk shard corresponds to Helix "default- resource" a partition of the resource. Helix indirectly completes the load balancing scheduling of the Ptubes-sdk task fragmentation through the load balancing scheduling of the "default-resource" resource.
 
 The specific concept of Helix can be introduced in [Helix](https://helix.apache.org/1.0.2-docs/Tutorial.html).
 ### 2.2.3. Storage point for Ptubes-sdk
